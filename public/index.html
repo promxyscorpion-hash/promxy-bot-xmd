@@ -4,59 +4,174 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PROMXY BOT XMD Dashboard</title>
+<title>PROMXY BOT XMD</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#080b14;color:white;min-height:100vh;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:30px}
-.logo{color:#38bdf8;font-size:21px;font-weight:bold}
-button{border:0;border-radius:8px;padding:11px 16px;font-weight:bold;cursor:pointer}
-.logout{background:#dc2626;color:white}
-h1{font-size:25px;margin-bottom:10px}
-.subtitle{color:#94a3b8;margin-bottom:25px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{background:#111827;border:1px solid #26344c;border-radius:14px;padding:22px}
-.card h2{font-size:19px;margin-bottom:12px}
-.card p{color:#94a3b8;font-size:14px;line-height:1.6}
-.status{display:inline-block;margin-top:18px;padding:7px 11px;border-radius:20px;background:#422006;color:#fbbf24;font-size:12px}
-.action{display:block;width:100%;margin-top:20px;background:#0284c7;color:white}
-.account{margin-top:22px;color:#94a3b8;font-size:13px;overflow-wrap:anywhere}
-#message{margin-top:20px;color:#f87171;font-size:14px}
-footer{text-align:center;color:#64748b;font-size:12px;margin-top:40px}
+body{background:#080d19;color:#f8fafc;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.auth-card{width:100%;max-width:420px;background:#111b2c;border:1px solid #263750;border-radius:18px;padding:28px}
+.logo{color:#38bdf8;font-size:24px;font-weight:bold;text-align:center;margin-bottom:10px}
+.tagline{text-align:center;color:#94a3b8;font-size:13px;margin-bottom:28px}
+h2{margin-bottom:10px}
+.desc{color:#94a3b8;font-size:14px;margin-bottom:20px;line-height:1.5}
+label{display:block;font-size:13px;margin:15px 0 8px}
+input{width:100%;padding:13px;background:#081321;border:1px solid #334155;border-radius:8px;color:white;outline:none}
+input:focus{border-color:#38bdf8}
+.primary{width:100%;padding:13px;margin-top:20px;background:#0284c7;color:white;border-radius:8px;font-weight:bold}
+.primary:disabled{opacity:.6}
+.switch{text-align:center;margin-top:20px;color:#94a3b8;font-size:13px}
+a{color:#38bdf8;cursor:pointer}
+.message{font-size:13px;margin-top:15px;line-height:1.5;overflow-wrap:anywhere}
+#app{min-height:100vh}
+.topbar{height:68px;background:#111b2c;border-bottom:1px solid #263750;display:flex;align-items:center;justify-content:space-between;padding:0 22px;gap:12px}
+.topbar .logo{margin:0;text-align:left;font-size:19px}
+.logout{background:#dc2626;color:white;padding:10px 14px;border-radius:7px;font-weight:bold}
+.layout{display:flex;min-height:calc(100vh - 68px)}
+.sidebar{width:220px;background:#0d1727;border-right:1px solid #263750;padding:22px 14px}
+.nav{width:100%;text-align:left;padding:13px 14px;margin-bottom:8px;background:transparent;color:#a8b7cc;border-radius:8px}
+.nav.active,.nav:hover{background:#12314b;color:#38bdf8}
+.main{padding:28px;width:100%;max-width:1200px;margin:0 auto}
+.welcome{font-size:25px;margin-bottom:8px}
+.sub{color:#94a3b8;font-size:14px;margin-bottom:25px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.card{background:#111b2c;border:1px solid #263750;border-radius:13px;padding:21px}
+.card h3{font-size:17px;margin-bottom:12px}
+.card p{color:#94a3b8;font-size:13px;line-height:1.7}
+.stat{font-size:25px;font-weight:bold;color:#38bdf8;margin:12px 0}
+.status{display:inline-block;margin-top:15px;padding:7px 10px;border-radius:20px;background:#3a2a12;color:#fbbf24;font-size:12px}
+.section-title{font-size:22px;margin-bottom:10px}
+.section-desc{color:#94a3b8;font-size:14px;margin-bottom:22px;line-height:1.6}
+.info{background:#0a1525;border:1px solid #263750;border-radius:9px;padding:15px;margin-top:15px;color:#cbd5e1;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.small-btn{background:#0284c7;color:white;padding:11px 14px;border-radius:7px;margin-top:17px;font-weight:bold}
+.footer{text-align:center;color:#64748b;font-size:12px;padding:25px}
+@media(max-width:650px){
+.layout{display:block}
+.sidebar{width:100%;display:flex;overflow-x:auto;padding:10px;gap:7px;border-right:0;border-bottom:1px solid #263750}
+.nav{width:auto;white-space:nowrap;margin:0;padding:11px}
+.main{padding:20px 15px}
+.topbar{padding:0 14px}
+.topbar .logo{font-size:16px}
+}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">PROMXY BOT XMD</div>
-  <button class="logout" id="logoutButton">Logout</button>
-</header>
+<div id="authScreen" class="auth-wrap">
+  <div class="auth-card">
+    <div class="logo">PROMXY BOT XMD</div>
+    <div class="tagline">Your WhatsApp Automation Platform</div>
 
-<main>
-  <h1>Welcome to your Dashboard</h1>
-  <p class="subtitle">Manage your automation services from one place.</p>
-
-  <div class="grid">
-    <section class="card">
-      <h2>WhatsApp</h2>
-      <p>Connect and manage your WhatsApp automation session.</p>
-      <span class="status">Not connected</span>
-      <button class="action" id="whatsappButton">Connect WhatsApp</button>
+    <section id="loginPanel">
+      <h2>Welcome Back</h2>
+      <p class="desc">Login to access your account.</p>
+      <form id="loginForm">
+        <label>Email Address</label>
+        <input id="loginEmail" type="email" required placeholder="Enter your email">
+        <label>Password</label>
+        <input id="loginPassword" type="password" required placeholder="Enter your password">
+        <button class="primary" id="loginButton">Login</button>
+      </form>
+      <div class="switch">Don't have an account? <a id="showRegister">Create Account</a></div>
     </section>
 
-    <section class="card">
-      <h2>Telegram</h2>
-      <p>Manage your Telegram bot and automation services.</p>
-      <span class="status">Coming soon</span>
-      <button class="action" id="telegramButton">Telegram Services</button>
+    <section id="registerPanel" class="hidden">
+      <h2>Create Account</h2>
+      <p class="desc">Join PROMXY BOT XMD today.</p>
+      <form id="registerForm">
+        <label>Full Name</label>
+        <input id="fullName" type="text" required placeholder="Your name">
+        <label>Email Address</label>
+        <input id="registerEmail" type="email" required placeholder="Enter your email">
+        <label>Password</label>
+        <input id="registerPassword" type="password" minlength="8" required placeholder="At least 8 characters">
+        <label>Confirm Password</label>
+        <input id="confirmPassword" type="password" required placeholder="Confirm password">
+        <button class="primary" id="registerButton">Create Account</button>
+      </form>
+      <div class="switch">Already registered? <a id="showLogin">Login</a></div>
     </section>
+    <div id="authMessage" class="message" role="status"></div>
+    <div class="footer">© 2026 PROMXY BOT XMD</div>
   </div>
+</div>
 
-  <div class="account" id="accountInfo">Checking account...</div>
-  <div id="message"></div>
-</main>
+<div id="app" class="hidden">
+  <header class="topbar">
+    <div class="logo">PROMXY BOT XMD</div>
+    <button class="logout" id="logoutButton">Logout</button>
+  </header>
 
-<footer>© 2026 PROMXY BOT XMD</footer>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="nav active" data-page="overview">Overview</button>
+      <button class="nav" data-page="whatsapp">WhatsApp</button>
+      <button class="nav" data-page="telegram">Telegram</button>
+      <button class="nav" data-page="account">My Account</button>
+    </aside>
+
+    <main class="main">
+      <section id="overviewPage">
+        <h1 class="welcome">Welcome to your Dashboard</h1>
+        <p class="sub">Manage your automation services from one place.</p>
+        <div class="cards">
+          <div class="card">
+            <h3>WhatsApp</h3>
+            <div class="stat">Offline</div>
+            <p>Your WhatsApp connection is not set up yet.</p>
+            <span class="status">Not connected</span>
+          </div>
+          <div class="card">
+            <h3>Telegram</h3>
+            <div class="stat">Pending</div>
+            <p>Your Telegram bot management service is being prepared.</p>
+            <span class="status">Coming soon</span>
+          </div>
+          <div class="card">
+            <h3>Account</h3>
+            <div class="stat">Active</div>
+            <p>Your PROMXY BOT XMD account is ready.</p>
+            <span class="status">Signed in</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="whatsappPage" class="hidden">
+        <h2 class="section-title">WhatsApp Management</h2>
+        <p class="section-desc">Manage your WhatsApp Business Platform connection.</p>
+        <div class="card">
+          <h3>Connection status</h3>
+          <span class="status">Not connected</span>
+          <div class="info">Official WhatsApp Cloud API integration is being prepared. You will be able to connect an eligible WhatsApp Business account after the Meta developer setup is completed.</div>
+        </div>
+      </section>
+
+      <section id="telegramPage" class="hidden">
+        <h2 class="section-title">Telegram Management</h2>
+        <p class="section-desc">Your Telegram bot tools will be managed here.</p>
+        <div class="card">
+          <h3>Telegram bot status</h3>
+          <span class="status">Coming soon</span>
+          <div class="info">Telegram bot connection is not configured yet. This section will be activated when the bot setup is ready.</div>
+        </div>
+      </section>
+
+      <section id="accountPage" class="hidden">
+        <h2 class="section-title">My Account</h2>
+        <p class="section-desc">View your PROMXY BOT XMD account details.</p>
+        <div class="card">
+          <h3>Account information</h3>
+          <div class="info" id="accountEmail">Loading account...</div>
+        </div>
+      </section>
+
+      <div id="appMessage" class="message"></div>
+    </main>
+  </div>
+  <div class="footer">© 2026 PROMXY BOT XMD</div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -65,40 +180,153 @@ const db = supabase.createClient(
   "sb_publishable_ARo5KB2HleZInZAvBF77jQ_2ZpgsqZ6"
 );
 
-async function checkLogin(){
-  const {data,error} = await db.auth.getSession();
+const authScreen = document.getElementById("authScreen");
+const app = document.getElementById("app");
+const authMessage = document.getElementById("authMessage");
 
-  if(error || !data.session){
-    window.location.replace("/");
-    return;
-  }
-
-  document.getElementById("accountInfo").textContent =
-    "Logged in as: " + data.session.user.email;
+function showAuthMessage(text, success=false){
+  authMessage.textContent = text;
+  authMessage.style.color = success ? "#4ade80" : "#f87171";
 }
 
-document.getElementById("logoutButton").addEventListener("click",async()=>{
-  const {error} = await db.auth.signOut();
+function showLoginPanel(){
+  document.getElementById("loginPanel").classList.remove("hidden");
+  document.getElementById("registerPanel").classList.add("hidden");
+  showAuthMessage("");
+}
 
-  if(error){
-    document.getElementById("message").textContent = error.message;
+function showRegisterPanel(){
+  document.getElementById("loginPanel").classList.add("hidden");
+  document.getElementById("registerPanel").classList.remove("hidden");
+  showAuthMessage("");
+}
+
+function showDashboard(user){
+  authScreen.classList.add("hidden");
+  app.classList.remove("hidden");
+  document.getElementById("accountEmail").textContent =
+    "Signed in as: " + user.email;
+}
+
+function showPage(page){
+  ["overview","whatsapp","telegram","account"].forEach(name=>{
+    document.getElementById(name+"Page").classList.toggle("hidden",name!==page);
+  });
+  document.querySelectorAll(".nav").forEach(button=>{
+    button.classList.toggle("active",button.dataset.page===page);
+  });
+  document.getElementById("appMessage").textContent="";
+}
+
+document.getElementById("showRegister").addEventListener("click",showRegisterPanel);
+document.getElementById("showLogin").addEventListener("click",showLoginPanel);
+
+document.getElementById("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=document.getElementById("loginButton");
+  button.disabled=true;
+  button.textContent="Logging in...";
+  showAuthMessage("");
+
+  try{
+    const {data,error}=await db.auth.signInWithPassword({
+      email:document.getElementById("loginEmail").value.trim(),
+      password:document.getElementById("loginPassword").value
+    });
+    if(error) throw error;
+    showDashboard(data.user);
+  }catch(error){
+    showAuthMessage(error.message);
+  }finally{
+    button.disabled=false;
+    button.textContent="Login";
+  }
+});
+
+document.getElementById("registerForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=document.getElementById("registerButton");
+  const fullName=document.getElementById("fullName").value.trim();
+  const email=document.getElementById("registerEmail").value.trim();
+  const password=document.getElementById("registerPassword").value;
+  const confirm=document.getElementById("confirmPassword").value;
+
+  if(password.length<8){
+    showAuthMessage("Password must contain at least 8 characters.");
+    return;
+  }
+  if(password!==confirm){
+    showAuthMessage("Passwords do not match.");
     return;
   }
 
-  window.location.replace("/");
+  button.disabled=true;
+  button.textContent="Creating account...";
+  showAuthMessage("");
+
+  try{
+    const {data,error}=await db.auth.signUp({
+      email,
+      password,
+      options:{data:{username:fullName}}
+    });
+    if(error) throw error;
+
+    document.getElementById("registerForm").reset();
+
+    if(data.session){
+      showDashboard(data.user);
+    }else{
+      showLoginPanel();
+      showAuthMessage("Account created. Please log in.",true);
+    }
+  }catch(error){
+    showAuthMessage(error.message);
+  }finally{
+    button.disabled=false;
+    button.textContent="Create Account";
+  }
 });
 
-document.getElementById("whatsappButton").addEventListener("click",()=>{
-  document.getElementById("message").textContent =
-    "WhatsApp connection is being prepared.";
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+  const button=document.getElementById("logoutButton");
+  button.disabled=true;
+  const {error}=await db.auth.signOut();
+  button.disabled=false;
+
+  if(error){
+    document.getElementById("appMessage").textContent=error.message;
+    return;
+  }
+
+  app.classList.add("hidden");
+  authScreen.classList.remove("hidden");
+  showLoginPanel();
 });
 
-document.getElementById("telegramButton").addEventListener("click",()=>{
-  document.getElementById("message").textContent =
-    "Telegram services are coming soon.";
+document.querySelectorAll(".nav").forEach(button=>{
+  button.addEventListener("click",()=>showPage(button.dataset.page));
 });
 
-checkLogin();
+async function startApp(){
+  const {data,error}=await db.auth.getSession();
+
+  if(error){
+    showAuthMessage(error.message);
+    authScreen.classList.remove("hidden");
+    app.classList.add("hidden");
+    return;
+  }
+
+  if(data.session){
+    showDashboard(data.session.user);
+  }else{
+    authScreen.classList.remove("hidden");
+    app.classList.add("hidden");
+  }
+}
+
+startApp();
 </script>
 </body>
 </html>
