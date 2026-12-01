@@ -6,119 +6,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PROMXY BOT XMD</title>
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
-}
-body {
-  background: #080b14;
-  color: white;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-.container {
-  background: #111827;
-  border: 1px solid #26344c;
-  border-radius: 18px;
-  padding: 30px 24px;
-  width: 100%;
-  max-width: 420px;
-}
-.logo {
-  text-align: center;
-  color: #38bdf8;
-  font-size: 25px;
-  font-weight: bold;
-  margin-bottom: 12px;
-}
-.subtitle {
-  text-align: center;
-  color: #94a3b8;
-  margin-bottom: 30px;
-  font-size: 13px;
-}
-h2 {
-  margin-bottom: 10px;
-}
-p {
-  color: #94a3b8;
-  margin-bottom: 20px;
-  font-size: 14px;
-}
-label {
-  display: block;
-  margin: 15px 0 8px;
-  font-size: 13px;
-}
-input {
-  width: 100%;
-  padding: 14px;
-  background: #080f1d;
-  border: 1px solid #334155;
-  border-radius: 9px;
-  color: white;
-  outline: none;
-}
-input:focus {
-  border-color: #38bdf8;
-}
-button {
-  width: 100%;
-  padding: 14px;
-  background: #0284c7;
-  border: none;
-  border-radius: 9px;
-  color: white;
-  font-weight: bold;
-  margin-top: 22px;
-  cursor: pointer;
-}
-.switch {
-  text-align: center;
-  margin-top: 22px;
-  font-size: 14px;
-  color: #94a3b8;
-}
-a {
-  color: #38bdf8;
-  cursor: pointer;
-}
-.hidden {
-  display: none;
-}
-.footer {
-  text-align: center;
-  color: #64748b;
-  font-size: 11px;
-  margin-top: 25px;
-}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#080b14;color:white;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.container{background:#111827;border:1px solid #26344c;border-radius:18px;padding:30px 24px;width:100%;max-width:420px}
+.logo{text-align:center;color:#38bdf8;font-size:25px;font-weight:bold;margin-bottom:12px}
+.subtitle{text-align:center;color:#94a3b8;margin-bottom:30px;font-size:13px}
+h2{margin-bottom:10px}
+p{color:#94a3b8;margin-bottom:20px;font-size:14px}
+label{display:block;margin:15px 0 8px;font-size:13px}
+input{width:100%;padding:14px;background:#080f1d;border:1px solid #334155;border-radius:9px;color:white;outline:none}
+input:focus{border-color:#38bdf8}
+button{width:100%;padding:14px;background:#0284c7;border:0;border-radius:9px;color:white;font-weight:bold;margin-top:22px;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+.switch{text-align:center;margin-top:22px;font-size:14px;color:#94a3b8}
+a{color:#38bdf8;cursor:pointer}
+.hidden{display:none}
+.footer{text-align:center;color:#64748b;font-size:11px;margin-top:25px}
+#message{font-size:13px;margin-top:15px;line-height:1.5;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-
 <div class="container">
   <div class="logo">PROMXY BOT XMD</div>
   <div class="subtitle">Your WhatsApp Automation Platform</div>
 
   <section id="login">
     <h2>Welcome Back</h2>
-    <p>Login to access your dashboard.</p>
-
-    <form onsubmit="event.preventDefault(); alert('Login will be activated soon.');">
-      <label>Phone Number</label>
-      <input type="tel" placeholder="+234XXXXXXXXXX" required>
-
+    <p>Login to access your account.</p>
+    <form id="loginForm">
+      <label>Email Address</label>
+      <input id="loginEmail" type="email" placeholder="Enter your email" autocomplete="email" required>
       <label>Password</label>
-      <input type="password" placeholder="Enter password" required>
-
-      <button type="submit">Login</button>
+      <input id="loginPassword" type="password" placeholder="Enter password" autocomplete="current-password" required>
+      <button id="loginButton" type="submit">Login</button>
     </form>
-
     <div class="switch">
       Don't have an account?
       <a onclick="showRegister()">Create Account</a>
@@ -128,46 +49,137 @@ a {
   <section id="register" class="hidden">
     <h2>Create Account</h2>
     <p>Join PROMXY BOT XMD today.</p>
-
-    <form onsubmit="event.preventDefault(); alert('Registration will be activated soon.');">
+    <form id="registerForm">
       <label>Full Name</label>
-      <input type="text" placeholder="Your name" required>
-
-      <label>Phone Number</label>
-      <input type="tel" placeholder="+234XXXXXXXXXX" required>
-
+      <input id="fullName" type="text" placeholder="Your name" autocomplete="name" required>
+      <label>Email Address</label>
+      <input id="registerEmail" type="email" placeholder="Enter your email" autocomplete="email" required>
       <label>Password</label>
-      <input type="password" placeholder="Create password" required>
-
+      <input id="registerPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
       <label>Confirm Password</label>
-      <input type="password" placeholder="Confirm password" required>
-
-      <button type="submit">Create Account</button>
+      <input id="confirmPassword" type="password" placeholder="Confirm password" autocomplete="new-password" required>
+      <button id="registerButton" type="submit">Create Account</button>
     </form>
-
     <div class="switch">
       Already registered?
       <a onclick="showLogin()">Login</a>
     </div>
   </section>
 
-  <div class="footer">
-    © 2026 PROMXY BOT XMD
-  </div>
+  <div id="message" role="status" aria-live="polite"></div>
+  <div class="footer">© 2026 PROMXY BOT XMD</div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL = "https://vqmzsorwfbhutmwcextl.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ARo5KB2HleZInZAvBF77jQ_2ZpgsqZ6";
+
+const db = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const message = document.getElementById("message");
+
+function showMessage(text, success = false) {
+  message.textContent = text;
+  message.style.color = success ? "#4ade80" : "#f87171";
+}
+
 function showRegister() {
   document.getElementById("login").classList.add("hidden");
   document.getElementById("register").classList.remove("hidden");
+  showMessage("");
 }
 
 function showLogin() {
   document.getElementById("register").classList.add("hidden");
   document.getElementById("login").classList.remove("hidden");
+  showMessage("");
 }
-</script>
 
+document.getElementById("registerForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("registerButton");
+  const fullName = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+
+  if (password.length < 8) {
+    showMessage("Password must contain at least 8 characters.");
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    showMessage("Passwords do not match.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Creating account...";
+  showMessage("");
+
+  try {
+    const { data, error } = await db.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { username: fullName }
+      }
+    });
+
+    if (error) throw error;
+
+    showMessage(
+      data.session
+        ? "Account created successfully! You can now log in."
+        : "Registration successful. Check your email if confirmation is required.",
+      true
+    );
+
+    document.getElementById("registerForm").reset();
+    showLogin();
+    showMessage("Account created successfully! You can now log in.", true);
+
+  } catch (error) {
+    showMessage(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Create Account";
+  }
+});
+
+document.getElementById("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  button.disabled = true;
+  button.textContent = "Logging in...";
+  showMessage("");
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    showMessage("Login successful! Welcome to PROMXY BOT XMD.", true);
+
+  } catch (error) {
+    showMessage(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Login";
+  }
+});
+</script>
 </body>
 </html>
-
