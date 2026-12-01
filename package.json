@@ -1,0 +1,16 @@
+
+{
+  "name": "promxy-bot-xmd",
+  "version": "1.0.0",
+  "description": "PROMXY BOT XMD - Telegram and WhatsApp Bot Platform",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "grammy": "^1.38.2",
+    "dotenv": "^16.4.7"
+  }
+}
