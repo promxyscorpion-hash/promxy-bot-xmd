@@ -9,6 +9,7 @@
     "start": "node server.js"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.57.0",
     "express": "^5.1.0",
     "grammy": "^1.38.2",
     "dotenv": "^16.4.7"
