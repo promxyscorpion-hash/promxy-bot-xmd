@@ -73,11 +73,28 @@ app.get("/webhook", (req, res) => {
   return res.sendStatus(403);
 });
 
+
 // Receive WhatsApp webhook events
 app.post("/webhook", (req, res) => {
-  console.log("WhatsApp webhook event received");
+  const entries = req.body.entry || [];
+
+  for (const entry of entries) {
+    const changes = entry.changes || [];
+
+    for (const change of changes) {
+      const value = change.value || {};
+      const messages = value.messages || [];
+
+      for (const message of messages) {
+        console.log("Incoming WhatsApp message received");
+        console.log("Message type:", message.type);
+      }
+    }
+  }
+
   res.sendStatus(200);
 });
+
 
 app.listen(PORT, () => {
   console.log(`PROMXY BOT XMD running on port ${PORT}`);
